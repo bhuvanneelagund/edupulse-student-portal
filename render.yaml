@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: edupulse-student-portal
+    runtime: node
+    plan: free
+    buildCommand: npm run build:render
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: ./data/students.db
